@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio - MDR Digital Marketing Agency</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1 class="logo">MDR</h1>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="portfolio.html">Portfolio</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="admin.html"><i class="fas fa-lock"></i> Admin</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-header">
+    <div class="container">
+      <h2>Our Portfolio</h2>
+    </div>
+  </section>
+
+  <section class="portfolio-content">
+    <div class="container">
+      <p class="portfolio-intro">Explore some of our recent projects and see how we've helped businesses achieve their digital marketing goals.</p>
+      
+      <div class="portfolio-filter">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="social-media">Social Media</button>
+        <button class="filter-btn" data-filter="seo">SEO</button>
+        <button class="filter-btn" data-filter="web-dev">Web Development</button>
+        <button class="filter-btn" data-filter="content">Content Creation</button>
+      </div>
+      
+      <div class="portfolio-gallery">
+        <div class="portfolio-case">
+          <div class="portfolio-image">
+            <img src="https://source.unsplash.com/random/600x400/?website" alt="E-commerce Website">
+          </div>
+          <div class="portfolio-details">
+            <h3>E-commerce Website Redesign</h3>
+            <span class="category">Web Development</span>
+            <p>We redesigned an e-commerce website to improve user experience and increase conversions. The new design resulted in a 45% increase in sales and a 30% decrease in bounce rate.</p>
+            <a href="#" class="btn-secondary">View Case Study</a>
+          </div>
+        </div>
+        
+        <div class="portfolio-case">
+          <div class="portfolio-image">
+            <img src="https://source.unsplash.com/random/600x400/?social-media" alt="Social Media Campaign">
+          </div>
+          <div class="portfolio-details">
+            <h3>Social Media Campaign for Retail Brand</h3>
+            <span class="category">Social Media</span>
+            <p>We developed and executed a comprehensive social media campaign for a retail brand, resulting in a 200% increase in engagement and a 150% increase in website traffic from social channels.</p>
+            <a href="#" class="btn-secondary">View Case Study</a>
+          </div>
+        </div>
+        
+        <div class="portfolio-case">
+          <div class="portfolio-image">
+            <img src="https://source.unsplash.com/random/600x400/?seo" alt="SEO Optimization">
+          </div>
+          <div class="portfolio-details">
+            <h3>SEO Optimization for Local Business</h3>
+            <span class="category">SEO</span>
+            <p>We implemented an SEO strategy for a local business, resulting in a first-page ranking for key search terms and a 75% increase in organic traffic within six months.</p>
+            <a href="#" class="btn-secondary">View Case Study</a>
+          </div>
+        </div>
+        
+        <div class="portfolio-case">
+          <div class="portfolio-image">
+            <img src="https://source.unsplash.com/random/600x400/?content" alt="Content Marketing">
+          </div>
+          <div class="portfolio-details">
+            <h3>Content Marketing Strategy for SaaS Company</h3>
+            <span class="category">Content Creation</span>
+            <p>We developed and implemented a content marketing strategy for a SaaS company, resulting in a 60% increase in lead generation and a 40% increase in conversion rate.</p>
+            <a href="#" class="btn-secondary">View Case Study</a>
+          </div>
+        </div>
+        
+        <div class="portfolio-case">
+          <div class="portfolio-image">
+            <img src="https://source.unsplash.com/random/600x401/?google-ads" alt="Google Ads Campaign">
+          </div>
+          <div class="portfolio-details">
+            <h3>Google Ads Campaign for Service Provider</h3>
+            <span class="category">Google Ads</span>
+            <p>We created and managed a Google Ads campaign for a service provider, resulting in a 300% ROI and a 50% decrease in cost per acquisition.</p>
+            <a href="#" class="btn-secondary">View Case Study</a>
+          </div>
+        </div>
+        
+        <div class="portfolio-case">
+          <div class="portfolio-image">
+            <img src="https://source.unsplash.com/random/600x401/?website-mobile" alt="Responsive Website">
+          </div>
+          <div class="portfolio-details">
+            <h3>Responsive Website for Healthcare Provider</h3>
+            <span class="category">Web Development</span>
+            <p>We designed and developed a responsive website for a healthcare provider, resulting in improved user experience and a 40% increase in appointment bookings.</p>
+            <a href="#" class="btn-secondary">View Case Study</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="testimonials">
+    <div class="container">
+      <h3>What Our Clients Say</h3>
+      <div class="testimonial-slider">
+        <div class="testimonial">
+          <p>"MDR transformed our online presence and helped us achieve our business goals. Their team is professional, knowledgeable, and dedicated to delivering results."</p>
+          <div class="client-info">
+            <img src="https://source.unsplash.com/random/100x100/?person" alt="Client">
+            <div>
+              <h4>John Smith</h4>
+              <p>CEO, Tech Solutions</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="testimonial">
+          <p>"Working with MDR has been a game-changer for our business. Their strategic approach to digital marketing has helped us reach new customers and grow our revenue."</p>
+          <div class="client-info">
+            <img src="https://source.unsplash.com/random/100x101/?person" alt="Client">
+            <div>
+              <h4>Sarah Johnson</h4>
+              <p>Marketing Director, Retail Brand</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-section">
+    <div class="container">
+      <h3>Ready to Start Your Project?</h3>
+      <p>Contact us today to discuss how we can help you achieve your digital marketing goals.</p>
+      <a href="contact.html" class="btn-primary">Get in Touch</a>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="footer-container">
+        <div class="footer-col">
+          <h4>About MDR</h4>
+          <ul>
+            <li><a href="about.html">Our Story</a></li>
+            <li><a href="about.html">Our Team</a></li>
+            <li><a href="about.html">Careers</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Our Services</h4>
+          <ul>
+            <li><a href="services.html">Social Media Marketing</a></li>
+            <li><a href="services.html">Search Engine Optimization</a></li>
+            <li><a href="services.html">Content Marketing</a></li>
+            <li><a href="services.html">Email Marketing</a></li>
+            <li><a href="services.html">Web Design & Development</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Service</a></li>
+            <li><a href="#">FAQ</a></li>
+            <li><a href="#">Blog</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Get In Touch</h4>
+          <ul>
+            <li>123 Marketing St, Digital City</li>
+            <li>Phone: (123) 456-7890</li>
+            <li>Email: mdrpcl812@gmail.com</li>
+            <li>Hours: Mon-Fri, 9am - 6pm</li>
+          </ul>
+          <div class="social-links">
+            <a href="https://www.facebook.com/md.riyaz.880" target="_blank"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://x.com/360mdriyaz" target="_blank"><i class="fab fa-twitter"></i></a>
+            <a href="https://www.instagram.com/itsmemdriyaz/" target="_blank"><i class="fab fa-instagram"></i></a>
+            <a href="https://www.linkedin.com/in/mohammad-riyaz-969867344/" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2023 MDR Agency. All rights reserved. | Designed with <span style="color: #ff6b00;">❤</span> by MDR Team</p>
+      </div>
+    </div>
+  </footer>
+  
+  <script>
+    // Simple portfolio filtering functionality
+    document.addEventListener('DOMContentLoaded', function() {
+      const filterBtns = document.querySelectorAll('.filter-btn');
+      const portfolioCases = document.querySelectorAll('.portfolio-case');
+      
+      filterBtns.forEach(btn => {
+        btn.addEventListener('click', function() {
+          // Remove active class from all buttons
+          filterBtns.forEach(btn => btn.classList.remove('active'));
+          
+          // Add active class to clicked button
+          this.classList.add('active');
+          
+          // Get filter value
+          const filterValue = this.getAttribute('data-filter');
+          
+          // Show/hide portfolio cases based on filter
+          portfolioCases.forEach(item => {
+            if (filterValue === 'all') {
+              item.style.display = 'flex';
+            } else {
+              const category = item.querySelector('.category').textContent.toLowerCase();
+              if (category.includes(filterValue)) {
+                item.style.display = 'flex';
+              } else {
+                item.style.display = 'none';
+              }
+            }
+          });
+        });
+      });
+    });
+  </script>
+</body>
+</html>

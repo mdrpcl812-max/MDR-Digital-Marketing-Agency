@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MDR Admin Panel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="admin.css">
+  <script src="admin.js" defer></script>
+</head>
+<body>
+  <div class="admin-container">
+    <!-- Login Form (shown by default) -->
+    <div class="login-container" id="login-container">
+      <div class="login-form">
+        <div class="logo-container">
+          <h1 class="logo">MDR</h1>
+          <h2>Admin Panel</h2>
+        </div>
+        <form id="login-form">
+          <div class="form-group">
+            <label for="username">Username</label>
+            <input type="text" id="username" name="username" required>
+          </div>
+          <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" required>
+          </div>
+          <button type="submit" class="btn-primary">Login</button>
+        </form>
+        <div class="login-footer">
+          <p>Forgot password? <a href="#">Reset</a></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Admin Dashboard (hidden by default) -->
+    <div class="admin-dashboard" id="admin-dashboard" style="display: none;">
+      <header class="admin-header">
+        <div class="admin-header-left">
+          <h1 class="logo">MDR</h1>
+          <button id="toggle-sidebar" class="toggle-sidebar">
+            <i class="fas fa-bars"></i>
+          </button>
+        </div>
+        <div class="admin-header-right">
+          <div class="admin-user">
+            <span>Admin User</span>
+            <img src="https://placehold.co/40x40/orange/white?text=A" alt="Admin" class="admin-avatar">
+            <div class="admin-dropdown">
+              <a href="#"><i class="fas fa-user"></i> Profile</a>
+              <a href="#"><i class="fas fa-cog"></i> Settings</a>
+              <a href="#" id="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <div class="admin-main">
+        <aside class="admin-sidebar">
+          <nav class="admin-nav">
+            <ul>
+              <li class="active"><a href="#dashboard"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+              <li><a href="#pages"><i class="fas fa-file-alt"></i> Pages</a></li>
+              <li><a href="#services"><i class="fas fa-concierge-bell"></i> Services</a></li>
+              <li><a href="#portfolio"><i class="fas fa-briefcase"></i> Portfolio</a></li>
+              <li><a href="#users"><i class="fas fa-users"></i> Users</a></li>
+              <li><a href="#messages"><i class="fas fa-envelope"></i> Messages</a></li>
+              <li><a href="#settings"><i class="fas fa-cog"></i> Settings</a></li>
+            </ul>
+          </nav>
+        </aside>
+
+        <main class="admin-content">
+          <!-- Dashboard Section -->
+          <section id="dashboard" class="admin-section active">
+            <h2>Dashboard</h2>
+            <div class="dashboard-stats">
+              <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-eye"></i></div>
+                <div class="stat-details">
+                  <h3>1,234</h3>
+                  <p>Page Views</p>
+                </div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-users"></i></div>
+                <div class="stat-details">
+                  <h3>56</h3>
+                  <p>New Users</p>
+                </div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-shopping-cart"></i></div>
+                <div class="stat-details">
+                  <h3>28</h3>
+                  <p>Orders</p>
+                </div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-comments"></i></div>
+                <div class="stat-details">
+                  <h3>15</h3>
+                  <p>New Messages</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="dashboard-charts">
+              <div class="chart-container">
+                <h3>Traffic Overview</h3>
+                <div class="chart-placeholder">
+                  <p>Chart visualization will appear here</p>
+                </div>
+              </div>
+              <div class="chart-container">
+                <h3>Revenue</h3>
+                <div class="chart-placeholder">
+                  <p>Chart visualization will appear here</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="recent-activity">
+              <h3>Recent Activity</h3>
+              <ul class="activity-list">
+                <li>
+                  <div class="activity-icon"><i class="fas fa-user"></i></div>
+                  <div class="activity-details">
+                    <p><strong>Mohammad Riyaz</strong> submitted a contact form</p>
+                    <span class="activity-time">2 hours ago</span>
+                  </div>
+                </li>
+                <li>
+                  <div class="activity-icon"><i class="fas fa-edit"></i></div>
+                  <div class="activity-details">
+                    <p><strong>Admin</strong> updated the Services page</p>
+                    <span class="activity-time">5 hours ago</span>
+                  </div>
+                </li>
+                <li>
+                  <div class="activity-icon"><i class="fas fa-shopping-cart"></i></div>
+                  <div class="activity-details">
+                    <p><strong>Jane Smith</strong> placed a new order</p>
+                    <span class="activity-time">Yesterday</span>
+                  </div>
+                </li>
+                <li>
+                  <div class="activity-icon"><i class="fas fa-comment"></i></div>
+                  <div class="activity-details">
+                    <p><strong>Mike Johnson</strong> left a new comment</p>
+                    <span class="activity-time">2 days ago</span>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </section>
+
+          <!-- Pages Section -->
+          <section id="pages" class="admin-section">
+            <h2>Manage Pages</h2>
+            <div class="admin-actions">
+              <button class="btn-primary"><i class="fas fa-plus"></i> Add New Page</button>
+            </div>
+            <div class="admin-table-container">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Title</th>
+                    <th>URL</th>
+                    <th>Last Updated</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Home</td>
+                    <td>/index.html</td>
+                    <td>2023-06-15</td>
+                    <td><span class="status-published">Published</span></td>
+                    <td>
+                      <div class="table-actions">
+                        <a href="#" class="edit-btn"><i class="fas fa-edit"></i></a>
+                        <a href="#" class="view-btn"><i class="fas fa-eye"></i></a>
+                        <a href="#" class="delete-btn"><i class="fas fa-trash"></i></a>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>About</td>
+                    <td>/about.html</td>
+                    <td>2023-06-10</td>
+                    <td><span class="status-published">Published</span></td>
+                    <td>
+                      <div class="table-actions">
+                        <a href="#" class="edit-btn"><i class="fas fa-edit"></i></a>
+                        <a href="#" class="view-btn"><i class="fas fa-eye"></i></a>
+                        <a href="#" class="delete-btn"><i class="fas fa-trash"></i></a>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Services</td>
+                    <td>/services.html</td>
+                    <td>2023-06-08</td>
+                    <td><span class="status-published">Published</span></td>
+                    <td>
+                      <div class="table-actions">
+                        <a href="#" class="edit-btn"><i class="fas fa-edit"></i></a>
+                        <a href="#" class="view-btn"><i class="fas fa-eye"></i></a>
+                        <a href="#" class="delete-btn"><i class="fas fa-trash"></i></a>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Portfolio</td>
+                    <td>/portfolio.html</td>
+                    <td>2023-06-05</td>
+                    <td><span class="status-published">Published</span></td>
+                    <td>
+                      <div class="table-actions">
+                        <a href="#" class="edit-btn"><i class="fas fa-edit"></i></a>
+                        <a href="#" class="view-btn"><i class="fas fa-eye"></i></a>
+                        <a href="#" class="delete-btn"><i class="fas fa-trash"></i></a>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Contact</td>
+                    <td>/contact.html</td>
+                    <td>2023-06-01</td>
+                    <td><span class="status-published">Published</span></td>
+                    <td>
+                      <div class="table-actions">
+                        <a href="#" class="edit-btn"><i class="fas fa-edit"></i></a>
+                        <a href="#" class="view-btn"><i class="fas fa-eye"></i></a>
+                        <a href="#" class="delete-btn"><i class="fas fa-trash"></i></a>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Blog</td>
+                    <td>/blog.html</td>
+                    <td>2023-05-28</td>
+                    <td><span class="status-draft">Draft</span></td>
+                    <td>
+                      <div class="table-actions">
+                        <a href="#" class="edit-btn"><i class="fas fa-edit"></i></a>
+                        <a href="#" class="view-btn"><i class="fas fa-eye"></i></a>
+                        <a href="#" class="delete-btn"><i class="fas fa-trash"></i></a>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- Services Section -->
+          <section id="services" class="admin-section">
+            <h2>Manage Services</h2>
+            <div class="admin-actions">
+              <button class="btn-primary"><i class="fas fa-plus"></i> Add New Service</button>
+            </div>
+            <div class="admin-table-container">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Service Name</th>
+                    <th>Category</th>
+                    <th>Last Updated</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Social Media Marketing</td>
+                    <td>Marketing</td>
+                    <td>2023-06-15</td>
+                    <td><span class="status-published">Active</span></td>
+                    <td>
+                      <div class="table-actions">
+                        <a href="#" class="edit-btn"><i class="fas fa-edit"></i></a>
+                        <a href="#" class="view-btn"><i class="fas fa-eye"></i></a>
+                        <a href="#" class="delete-btn"><i class="fas fa-trash"></i></a>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Search Engine Optimization</td>
+                    <td>SEO</td>
+                    <td>2023-06-10</td>
+                    <td><span class="status-published">Active</span></td>
+                    <td>
+                      <div class="table-actions">
+                        <a href="#" class="edit-btn"><i class="fas fa-edit"></i></a>
+                        <a href="#" class="view-btn"><i class="fas fa-eye"></i></a>
+                        <a href="#" class="delete-btn"><i class="fas fa-trash"></i></a>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Content Marketing</td>
+                    <td>Marketing</td>
+                    <td>2023-06-08</td>
+                    <td><span class="status-published">Active</span></td>
+                    <td>
+                      <div class="table-actions">
+                        <a href="#" class="edit-btn"><i class="fas fa-edit"></i></a>
+                        <a href="#" class="view-btn"><i class="fas fa-eye"></i></a>
+                        <a href="#" class="delete-btn"><i class="fas fa-trash"></i></a>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Email Marketing</td>
+                    <td>Marketing</td>
+                    <td>2023-06-05</td>
+                    <td><span class="status-published">Active</span></td>
+                    <td>
+                      <div class="table-actions">
+                        <a href="#" class="edit-btn"><i class="fas fa-edit"></i></a>
+                        <a href="#" class="view-btn"><i class="fas fa-eye"></i></a>
+                        <a href="#" class="delete-btn"><i class="fas fa-trash"></i></a>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Analytics & Reporting</td>
+                    <td>Analytics</td>
+                    <td>2023-06-01</td>
+                    <td><span class="status-published">Active</span></td>
+                    <td>
+                      <div class="table-actions">
+                        <a href="#" class="edit-btn"><i class="fas fa-edit"></i></a>
+                        <a href="#" class="view-btn"><i class="fas fa-eye"></i></a>
+                        <a href="#" class="delete-btn"><i class="fas fa-trash"></i></a>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Web Design & Development</td>
+                    <td>Development</td>
+                    <td>2023-05-28</td>
+                    <td><span class="status-published">Active</span></td>
+                    <td>
+                      <div class="table-actions">
+                        <a href="#" class="edit-btn"><i class="fas fa-edit"></i></a>
+                        <a href="#" class="view-btn"><i class="fas fa-eye"></i></a>
+                        <a href="#" class="delete-btn"><i class="fas fa-trash"></i></a>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- Portfolio Section -->
+          <section id="portfolio" class="admin-section">
+            <h2>Manage Portfolio</h2>
+            <div class="admin-actions">
+              <button class="btn-primary"><i class="fas fa-plus"></i> Add New Project</button>
+            </div>
+            <div class="portfolio-grid admin-portfolio-grid">
+              <div class="portfolio-card">
+                <div class="portfolio-card-image" style="background-image: url('https://placehold.co/600x400/orange/white?text=Website+Design')"></div>
+                <div class="portfolio-card-content">
+                  <h3>E-Commerce Website</h3>
+                  <p>Web Design</p>
+                  <div class="portfolio-card-actions">
+                    <a href="#" class="edit-btn"><i class="fas fa-edit"></i></a>
+                    <a href="#" class="view-btn"><i class="fas fa-eye"></i></a>
+                    <a href="#" class="delete-btn"><i class="fas fa-trash"></i></a>
+                  </div>
+                </div>
+              </div>
+              <div class="portfolio-card">
+                <div class="portfolio-card-image" style="background-image: url('https://placehold.co/600x400/orange/white?text=Social+Media')"></div>
+                <div class="portfolio-card-content">
+                  <h3>Brand Campaign</h3>
+                  <p>Social Media</p>
+                  <div class="portfolio-card-actions">
+                    <a href="#" class="edit-btn"><i class="fas fa-edit"></i></a>
+                    <a href="#" class="view-btn"><i class="fas fa-eye"></i></a>
+                    <a href="#" class="delete-btn"><i class="fas fa-trash"></i></a>
+                  </div>
+                </div>
+              </div>
+              <div class="portfolio-card">
+                <div class="portfolio-card-image" style="background-image: url('https://placehold.co/600x400/orange/white?text=Marketing')"></div>
+                <div class="portfolio-card-content">
+                  <h3>Search Optimization</h3>
+                  <p>SEO</p>
+                  <div class="portfolio-card-actions">
+                    <a href="#" class="edit-btn"><i class="fas fa-edit"></i></a>
+                    <a href="#" class="view-btn"><i class="fas fa-eye"></i></a>
+                    <a href="#" class="delete-btn"><i class="fas fa-trash"></i></a>
+                  </div>
+                </div>
+              </div>
+              <div class="portfolio-card">
+                <div class="portfolio-card-image" style="background-image: url('https://placehold.co/600x400/orange/white?text=Branding')"></div>
+                <div class="portfolio-card-content">
+                  <h3>Brand Identity</h3>
+                  <p>Branding</p>
+                  <div class="portfolio-card-actions">
+                    <a href="#" class="edit-btn"><i class="fas fa-edit"></i></a>
+                    <a href="#" class="view-btn"><i class="fas fa-eye"></i></a>
+                    <a href="#" class="delete-btn"><i class="fas fa-trash"></i></a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Messages Section -->
+          <section id="messages" class="admin-section">
+            <h2>Messages</h2>
+            <div class="admin-table-container">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Subject</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Mohammad Riyaz</td>
+                    <td>mdrpcl812@gmail.com</td>
+                    <td>Service Inquiry</td>
+                    <td>2023-06-15</td>
+                    <td><span class="status-new">New</span></td>
+                    <td>
+                      <div class="table-actions">
+                        <a href="#" class="view-btn"><i class="fas fa-eye"></i></a>
+                        <a href="#" class="reply-btn"><i class="fas fa-reply"></i></a>
+                        <a href="#" class="delete-btn"><i class="fas fa-trash"></i></a>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Jane Smith</td>
+                    <td>jane@example.com</td>
+                    <td>Quote Request</td>
+                    <td>2023-06-10</td>
+                    <td><span class="status-read">Read</span></td>
+                    <td>
+                      <div class="table-actions">
+                        <a href="#" class="view-btn"><i class="fas fa-eye"></i></a>
+                        <a href="#" class="reply-btn"><i class="fas fa-reply"></i></a>
+                        <a href="#" class="delete-btn"><i class="fas fa-trash"></i></a>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Mike Johnson</td>
+                    <td>mike@example.com</td>
+                    <td>Partnership Opportunity</td>
+                    <td>2023-06-08</td>
+                    <td><span class="status-replied">Replied</span></td>
+                    <td>
+                      <div class="table-actions">
+                        <a href="#" class="view-btn"><i class="fas fa-eye"></i></a>
+                        <a href="#" class="reply-btn"><i class="fas fa-reply"></i></a>
+                        <a href="#" class="delete-btn"><i class="fas fa-trash"></i></a>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Sarah Williams</td>
+                    <td>sarah@example.com</td>
+                    <td>Job Application</td>
+                    <td>2023-06-05</td>
+                    <td><span class="status-new">New</span></td>
+                    <td>
+                      <div class="table-actions">
+                        <a href="#" class="view-btn"><i class="fas fa-eye"></i></a>
+                        <a href="#" class="reply-btn"><i class="fas fa-reply"></i></a>
+                        <a href="#" class="delete-btn"><i class="fas fa-trash"></i></a>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- Settings Section -->
+          <section id="settings" class="admin-section">
+            <h2>Settings</h2>
+            <div class="settings-container">
+              <div class="settings-card">
+                <h3>General Settings</h3>
+                <form class="settings-form">
+                  <div class="form-group">
+                    <label for="site-title">Site Title</label>
+                    <input type="text" id="site-title" name="site-title" value="MDR Digital Marketing Agency">
+                  </div>
+                  <div class="form-group">
+                    <label for="site-description">Site Description</label>
+                    <textarea id="site-description" name="site-description">Innovative digital marketing strategies tailored to help your business grow and succeed in today's competitive market.</textarea>
+                  </div>
+                  <div class="form-group">
+                    <label for="contact-email">Contact Email</label>
+                    <input type="email" id="contact-email" name="contact-email" value="mdrpcl812@gmail.com">
+                  </div>
+                  <div class="form-group">
+                    <label for="contact-phone">Contact Phone</label>
+                    <input type="text" id="contact-phone" name="contact-phone" value="(123) 456-7890">
+                  </div>
+                  <button type="submit" class="btn-primary">Save Changes</button>
+                </form>
+              </div>
+
+              <div class="settings-card">
+                <h3>Social Media</h3>
+                <form class="settings-form">
+                  <div class="form-group">
+                    <label for="facebook">Facebook</label>
+                    <input type="url" id="facebook" name="facebook" value="https://facebook.com/mdr">
+                  </div>
+                  <div class="form-group">
+                    <label for="twitter">Twitter</label>
+                    <input type="url" id="twitter" name="twitter" value="https://twitter.com/mdr">
+                  </div>
+                  <div class="form-group">
+                    <label for="instagram">Instagram</label>
+                    <input type="url" id="instagram" name="instagram" value="https://instagram.com/mdr">
+                  </div>
+                  <div class="form-group">
+                    <label for="linkedin">LinkedIn</label>
+                    <input type="url" id="linkedin" name="linkedin" value="https://linkedin.com/company/mdr">
+                  </div>
+                  <button type="submit" class="btn-primary">Save Changes</button>
+                </form>
+              </div>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
